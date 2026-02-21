@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Poly Breaker: Geometric Logic</title>
+    <style>
+        body { margin: 0; background: #020205; color: #fff; font-family: 'Courier New', monospace; overflow: hidden; touch-action: none; }
+        canvas { display: block; cursor: crosshair; }
+        #top-ui { position: absolute; top: 0; width: 100%; height: 50px; display: flex; justify-content: space-around; align-items: center; background: rgba(0,0,0,0.9); border-bottom: 2px solid #333; z-index: 10; pointer-events: none; }
+        #shop { position: absolute; bottom: 10px; width: 100%; display: flex; flex-direction: column; gap: 5px; padding: 0 10px; box-sizing: border-box; z-index: 10; }
+        .shop-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+        .upgrade-row { display: grid; grid-template-columns: 1fr; margin-top: 5px; }
+        button { background: #111; border: 1px solid #444; color: #fff; padding: 12px 2px; font-size: 10px; border-radius: 6px; font-weight: bold; line-height: 1.4; pointer-events: auto; }
+        button:active { background: #00ffcc; color: #000; }
+        button:disabled { opacity: 0.2; border-color: #222; }
+        .multi-btn { background: #1a0a2a; border-color: #a0f; color: #a0f; }
+        .val { color: #00ffcc; font-weight: bold; text-shadow: 0 0 5px #00ffcc; }
+        .dmg-label { display: block; font-size: 8px; color: #aaa; margin-top: 2px; }
+    </style>
+</head>
+<body>
+    <div id="top-ui">
+        <div>$ <span id="moneyVal" class="val">0</span></div>
+        <div>ROUND <span id="roundVal" class="val">1</span></div>
+    </div>
+
+    <div id="shop">
+        <div class="shop-row">
+            <button id="buyBallBtn" >
+                NORMAL<br><span id="stdCostText">$10</span>
+                <span class="dmg-label">Dmg: <span id="stdDmgText">1</span></span>
+            </button>
+            <button id="buyHvyBtn" >
+                HEAVY<br><span id="hvyCostText">$100</span>
+                <span class="dmg-label">Dmg: <span id="hvyDmgText">20</span></span>
+            </button>
+            <button id="buyHmBtn" >
+                HOMING<br><span id="hmCostText">$250</span>
+                <span class="dmg-label">Dmg: <span id="hmDmgText">1</span></span>
+            </button>
+        </div>
+        <div class="upgrade-row">
+            <button id="buyMultiBtn" >
+                MONEY MULTIPLIER (x<span id="multiValText">1.0</span>)<br>
+                <span id="multiCostText">$500</span>
+            </button>
+        </div>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>
