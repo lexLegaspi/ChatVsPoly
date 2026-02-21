@@ -1,5 +1,6 @@
 export class Ball {
-  constructor(x, y, type) {
+  constructor(x, y, type, damage) {
+    this.damage = damage;
     this.x = x;
     this.y = y;
     this.type = type;
@@ -11,7 +12,8 @@ export class Ball {
     this.isHomingActive = true;
   }
   move(state) {
-    if (this.type === "hm" && this.isHomingActive) this.applyHoming();
+    if (this.type === "hm" && this.isHomingActive)
+      this.applyHoming(state.shapes);
     this.x += this.dx;
     this.y += this.dy;
     const b = {
@@ -42,20 +44,9 @@ export class Ball {
       if (this.type === "hm") this.isHomingActive = true;
     }
 
-    const dmg = this.type === "hvy" ? state.hvyDmg : state.stdDmg;
-    for (let s of state.shapes) {
-      if (!s.active) continue;
-      if (Math.hypot(this.x - s.x, this.y - s.y) < s.size + this.radius) {
-        const angle = Math.atan2(this.y - s.y, this.x - s.x);
-        this.dx = Math.cos(angle) * this.speed;
-        this.dy = Math.sin(angle) * this.speed;
-        if (this.type === "hm") this.isHomingActive = false;
-        state.applyDamage(s, dmg);
-        break;
-      }
-    }
+    
   }
-  applyHoming() {
+  applyHoming(shapes) {
     let nearest = null;
     let minDist = Infinity;
     shapes.forEach((s) => {
